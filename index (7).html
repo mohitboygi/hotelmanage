@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>TableTap – QR Ordering for Restaurants</title>
+<style>
+:root{--bg:#faf6ee;--cd:#fff;--ink:#23211f;--mu:#6f6a62;--ln:#e8e1d3;--em:#0f7b5f;--ed:#0a5c47;--el:#e3f2ec;--gd:#c9a46a;--rd:#b3392f;--am:#b7791f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171614;--cd:#232120;--ink:#f1ece2;--mu:#a39d91;--ln:#37332d;--em:#35b58f;--ed:#2a9777;--el:#16312a}}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,'Segoe UI',Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,'Iowan Old Style',serif;font-weight:600;line-height:1.15;margin:0 0 .45em}h1{font-size:clamp(32px,7vw,56px);letter-spacing:-.01em}h2{font-size:clamp(26px,4.5vw,36px)}h3{font-size:19px}
+button,input,textarea,select{font:inherit;color:inherit}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}.mu{color:var(--mu)}.sm{font-size:14px}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}.top .wrap{display:flex;align-items:center;gap:10px;padding:12px 20px}.logo{font:700 22px Georgia,serif;margin-right:auto}.logo span{color:var(--em)}
+.btn{background:var(--em);color:#fff;border:0;border-radius:12px;padding:12px 22px;font-weight:600;cursor:pointer;transition:.15s}.btn:hover{background:var(--ed)}.btn.o{background:transparent;color:var(--ink);border:1px solid var(--ln)}.btn.o:hover{background:var(--el)}.btn.s{padding:8px 14px;font-size:14px}.btn.r{color:var(--rd)}.btn:disabled{opacity:.6}
+.hero{position:relative;overflow:hidden;background:radial-gradient(700px 360px at 85% 10%,color-mix(in srgb,var(--em) 16%,transparent),transparent),radial-gradient(500px 300px at 0 90%,color-mix(in srgb,var(--gd) 20%,transparent),transparent)}
+.hg{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:64px 0 56px}@media(max-width:800px){.hg{grid-template-columns:1fr;padding:40px 0}}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;padding:4px 12px;border-radius:99px;background:var(--el);color:var(--ed)}
+.hero p.lead{font-size:18px;max-width:520px}.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.phone{width:262px;margin:auto;border:9px solid #23211f;border-radius:34px;background:var(--bg);padding:14px;box-shadow:0 30px 60px -20px #0006;transform:rotate(2.5deg)}
+.pc{height:62px;border-radius:14px;background:linear-gradient(135deg,var(--em),var(--gd));margin-bottom:10px}.pi{display:flex;gap:10px;align-items:center;background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:8px;margin-bottom:8px;font-size:13px}.pi i{font-style:normal;width:34px;height:34px;border-radius:9px;background:var(--el);display:grid;place-items:center;font-size:18px}.pi b{margin-left:auto}.pb{background:var(--em);color:#fff;border-radius:12px;padding:10px;text-align:center;font-weight:600;font-size:13px;margin-top:6px}
+section{padding:56px 0}.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.card{background:var(--cd);border:1px solid var(--ln);border-radius:18px;padding:22px}
+.ic{width:46px;height:46px;border-radius:13px;background:var(--el);display:grid;place-items:center;font-size:22px;margin-bottom:12px}.num{font:600 44px Georgia,serif;color:var(--em);line-height:1}
+.band{background:linear-gradient(135deg,#0a5c47,#0f7b5f);color:#fff;border-radius:24px;padding:40px 26px;text-align:center}.band .btn{background:#fff;color:#0a5c47}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}input,textarea,select{width:100%;padding:11px 13px;border-radius:11px;border:1px solid var(--ln);background:var(--cd)}input:focus,textarea:focus,select:focus{outline:2px solid var(--em);border-color:transparent}
+.form{max-width:540px;margin:0 auto}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:480px){.two{grid-template-columns:1fr}}
+.tabs{display:flex;border:1px solid var(--ln);border-radius:13px;overflow:hidden;margin-bottom:6px;background:var(--cd)}.tabs button{flex:1;border:0;background:none;padding:11px;cursor:pointer;font-weight:600}.tabs .on{background:var(--em);color:#fff}
+.err{color:var(--rd);font-size:14px;min-height:20px}.okb{background:var(--el);border:1px solid var(--em);border-radius:13px;padding:14px;margin-top:10px}.warn{background:#fff4d9;color:#6b4a00;border:1px solid var(--am);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.hide{display:none!important}.gap{display:flex;gap:8px;flex-wrap:wrap}
+footer{background:#161513;color:#cfc8ba;margin-top:30px;padding:54px 0 26px}footer h4{color:#fff;margin:0 0 12px;font:600 14px -apple-system,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.fg{display:grid;gap:30px;grid-template-columns:1.5fr 1fr 1fr 1.3fr}@media(max-width:800px){.fg{grid-template-columns:1fr 1fr}}@media(max-width:480px){.fg{grid-template-columns:1fr}}
+footer a,footer .lk{display:block;color:#cfc8ba;text-decoration:none;background:none;border:0;padding:4px 0;cursor:pointer;text-align:left;font-size:15px}footer a:hover,footer .lk:hover{color:#fff}footer p{margin:0 0 10px;font-size:14px}
+.fb{border-top:1px solid #2e2b27;margin-top:34px;padding-top:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:#9a9385}
+/* app screens (customer menu + owner dashboard) */
+body.bare .top,body.bare footer{display:none}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:18px}.chead h2{margin:0;font-size:26px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}.chips button{flex:none;border:1px solid var(--ln);background:var(--cd);border-radius:99px;padding:7px 15px;cursor:pointer;font-size:14px}.chips .on{background:var(--em);color:#fff;border-color:var(--em)}
+.mi{display:flex;gap:12px;background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:10px;margin-bottom:10px}.mi img{width:96px;height:96px;object-fit:cover;border-radius:12px;flex:none;background:var(--el)}.mi .mb{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between}.mi.off{opacity:.55}
+.vd{display:inline-block;width:12px;height:12px;border:2px solid;border-radius:3px;margin-right:6px;position:relative;top:1px}.vd:after{content:"";position:absolute;inset:2px;border-radius:50%;background:currentColor}.vd.v{color:#1e8e3e}.vd.n{color:#b3392f}
+.qty{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--em);border-radius:10px;padding:2px 6px}.qty button{border:0;background:none;color:var(--em);font-size:20px;width:26px;cursor:pointer}
+.cartbar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--ln);z-index:8}.cartbar .btn{width:100%;display:flex;justify-content:space-between}
+#cu{padding-bottom:90px;max-width:640px;margin:0 auto}
+#sheet{position:fixed;inset:0;background:#0007;z-index:20;display:flex;align-items:flex-end;justify-content:center}.sh{background:var(--bg);width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));position:relative}.x{position:absolute;right:14px;top:12px;border:0;background:none;font-size:20px;cursor:pointer}
+.steps{display:flex;gap:6px;margin:14px 0}.steps i{flex:1;height:6px;border-radius:9px;background:var(--ln)}.steps i.on{background:var(--em)}
+.stars button{border:0;background:none;font-size:34px;cursor:pointer;color:var(--gd)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:#23211f;color:#fff;padding:10px 18px;border-radius:12px;z-index:30;font-size:14px}
+.dbar{background:var(--cd);border-bottom:1px solid var(--ln)}.dbar .wrap{padding:12px 20px}
+.dtabs{display:flex;gap:6px;margin:14px 0;overflow-x:auto}.dtabs button{flex:none;border:1px solid var(--ln);background:var(--cd);border-radius:11px;padding:9px 16px;cursor:pointer;font-weight:600}.dtabs .on{background:var(--em);color:#fff;border-color:var(--em)}
+.st{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--el);color:var(--ed)}.s-New{background:#fff1d6;color:#8a5a00}.s-Rejected{background:#fde4e1;color:var(--rd)}
+.thumb{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;background:var(--el)}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:12px}.lg button{border:1px solid var(--ln);background:var(--cd);border-radius:12px;padding:0;cursor:pointer;overflow:hidden;text-align:center}.lg img{width:100%;height:84px;object-fit:cover;display:block}.lg span{display:block;font-size:12px;padding:5px}
+.qrg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.qrg .card{text-align:center;padding:12px}.qrg img{width:100%}
+@media print{.top,footer,.noprint,.dbar,.dtabs{display:none!important}body{background:#fff}}
+</style></head><body>
+<header class="top"><div class="wrap"><div class="logo">Table<span>Tap</span></div><button class="btn o s" data-go="about">About</button><button class="btn s" data-go="authv">Get Started</button></div></header>
+
+<div id="home">
+<div class="hero"><div class="wrap hg"><div><span class="tag">QR ORDERING FOR RESTAURANTS &amp; HOTELS</span><h1 style="margin-top:16px">Your menu. Your tables. Your orders, in one place.</h1>
+<p class="mu lead">Guests scan a QR code at their table, see every dish with a photo and order from their phone. You run all orders from one dashboard. No app to install.</p>
+<div class="cta"><button class="btn" data-go="authv">Start free trial</button><button class="btn o" data-go="how">See how it works</button></div></div>
+<div class="phone" aria-hidden="true"><div class="pc"></div><div style="font:600 15px Georgia,serif;margin-bottom:8px">The Daily Grind · Table 4</div>
+<div class="pi"><i>🍕</i>Margherita Pizza<b>₹249</b></div><div class="pi"><i>☕</i>Cappuccino<b>₹160</b></div><div class="pi"><i>🍔</i>Aloo Tikki Burger<b>₹99</b></div><div class="pb">View cart · ₹508</div></div></div></div>
+<div class="wrap">
+<section id="about"><span class="tag">ABOUT</span><h2 style="margin-top:12px">What is TableTap?</h2><p class="mu" style="max-width:700px">TableTap is a digital menu and order system for restaurants, cafés and hotels. A guest scans the QR code on the table, picks dishes from a photo menu, and places the order. You accept it, prepare it and track sales, all from your phone.</p></section>
+<section id="features" style="padding-top:0"><h2>Everything you need to run orders</h2><div class="grid">
+<div class="card"><div class="ic">🖼️</div><h3>Photo for every dish</h3><p class="mu">Your menu starts with ready-made dish photos. Replace any of them with your own photo in two taps.</p></div>
+<div class="card"><div class="ic">🧾</div><h3>Live orders</h3><p class="mu">New orders appear instantly. Accept, prepare, serve or reject.</p></div>
+<div class="card"><div class="ic">✅</div><h3>Item availability</h3><p class="mu">Switch a dish off when it runs out and guests see it as sold out.</p></div>
+<div class="card"><div class="ic">🔳</div><h3>Printable table QR codes</h3><p class="mu">One QR per table, ready to print. Orders always arrive with the right table number.</p></div>
+<div class="card"><div class="ic">📊</div><h3>Sales insights</h3><p class="mu">Best and slowest sellers, revenue and guest ratings.</p></div></div></section>
+<section id="how" style="padding-top:0"><h2>Go live in three steps</h2><div class="grid">
+<div class="card"><div class="num">1</div><h3 style="margin-top:10px">Sign up</h3><p class="mu">Tell us about your hotel or restaurant.</p></div>
+<div class="card"><div class="num">2</div><h3 style="margin-top:10px">We activate you</h3><p class="mu">We review your details, set your password and start your 14-day free trial.</p></div>
+<div class="card"><div class="num">3</div><h3 style="margin-top:10px">Print and serve</h3><p class="mu">Edit your menu and photos, print the table QR codes, start taking orders.</p></div></div></section>
+<section style="padding-top:0"><div class="band"><h2>Ready to take orders from every table?</h2><p style="opacity:.85;margin:0 0 18px">Create your account request in under two minutes.</p><button class="btn" data-go="authv">Start free trial</button></div></section>
+</div></div>
+
+<div id="authv" class="hide"><div class="wrap"><section><div class="form"><button class="btn o s" data-go="home">‹ Back</button><h2 style="margin-top:16px">Get started</h2>
+<div class="tabs"><button id="tl" class="on">Log in</button><button id="ts">Sign up</button></div>
+<form id="lf" novalidate><label>Email or mobile number</label><input name="id" autocomplete="username"><label>Password</label><input name="password" type="password" autocomplete="current-password"><p class="err" id="le"></p><button class="btn" style="width:100%">Log in</button><p class="mu sm">New here? Choose “Sign up”. Our team sets your password after reviewing your details.</p></form>
+<form id="sf" class="hide" novalidate><label>Hotel / restaurant name</label><input name="hotel_name"><div class="two"><div><label>Owner name</label><input name="owner_name"></div><div><label>Mobile number</label><input name="phone" inputmode="numeric"></div></div><label>Email</label><input name="email" type="email"><label>Address</label><textarea name="address" rows="2"></textarea><div class="two"><div><label>PIN code</label><input name="pincode" inputmode="numeric" maxlength="6"></div><div><label>City</label><input name="city"></div></div><label>State</label><input name="state" placeholder="e.g. Gujarat">
+<p class="err" id="se"></p><button class="btn" style="width:100%">Submit sign-up request</button><div id="sok"></div></form></div></section></div></div>
+
+<!-- owner dashboard -->
+<div id="dash" class="hide"><div class="dbar"><div class="wrap row"><b class="logo" id="dn"></b><button class="btn o s" id="lo">Log out</button></div></div>
+<div class="wrap"><div id="plan"></div><div class="dtabs" id="dt"><button data-t="orders">Orders</button><button data-t="menu">Menu &amp; photos</button><button data-t="sales">Sales</button><button data-t="customers">Customers</button><button data-t="settings">Settings &amp; QR</button></div><div id="dv"></div></div>
+<input type="file" id="fi" accept="image/*" class="hide"></div>
+
+<!-- customer menu (opened from a table QR code) -->
+<div id="cust" class="hide"><div class="wrap"><div id="cu"></div></div><div class="cartbar hide" id="cb"></div></div>
+
+<div id="adm" class="hide"><div class="wrap"><section><h2>Admin: hotels</h2>
+<form id="af" class="form" style="margin:0 0 16px" novalidate><label>Admin password</label><input name="password" type="password"><p class="err" id="ae"></p><button class="btn">Admin log in</button></form><div id="al"></div></section></div></div>
+
+<div id="sheet" class="hide"><div class="sh"><button class="x" id="sx" aria-label="Close">✕</button><div id="sheetb"></div></div></div>
+<div id="toast" class="hide"></div>
+
+<footer><div class="wrap"><div class="fg">
+<div><div class="logo" style="color:#fff;font-size:24px;margin-bottom:10px">Table<span>Tap</span></div><p>QR ordering and order management for restaurants, cafés and hotels.</p><p>Designed and built by Mohit in Ahmedabad, Gujarat, India.</p></div>
+<div><h4>Product</h4><button class="lk" data-go="features">Features</button><button class="lk" data-go="how">How it works</button><button class="lk" data-go="authv">Get started</button></div>
+<div><h4>Support</h4><a href="mailto:mohityadavoffical1@gmail.com">mohityadavoffical1@gmail.com</a><a href="https://instagram.com/mohityadavoffical" target="_blank" rel="noopener">Instagram @mohityadavoffical</a></div>
+<div><h4>About the builder</h4><p>TableTap is built by Mohit Corporation to help local businesses take orders the modern way. Questions, feedback or a custom request? Message us on Instagram or email us.</p></div></div>
+<div class="fb"><span>© 2026 Mohit Corporation. All rights reserved.</span><span>Made with care in Ahmedabad, India</span></div></div></footer>
+
+<script>
+const API='https://hotelmanagementbackend-ps5b.onrender.com',ADMIN='mohityadavoffical1@gmail.com',
+$=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+M=n=>'₹'+Number(n).toLocaleString('en-IN'),IMG=u=>u&&u[0]=='/'?API+u:u;
+let tok=sessionStorage.getItem('tt_tok')||'',adminTok='',P={},C={},T=0,upId=0,MENU=[],lastId=0;
+const V=['home','authv','dash','cust','adm'],SC=['about','features','how'];
+const show=v=>{V.forEach(x=>$('#'+x).classList.toggle('hide',x!=v));document.body.classList.toggle('bare',v=='cust'||v=='dash');clearInterval(T);scrollTo(0,0)};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.add('hide'),2800)};
+const sheet=h=>{$('#sheetb').innerHTML=h;$('#sheet').classList.remove('hide')},closeSheet=()=>$('#sheet').classList.add('hide');
+$('#sx').onclick=closeSheet;$('#sheet').onclick=e=>{if(e.target.id=='sheet')closeSheet()};
+async function api(p,b,t,m){try{const r=await fetch(API+p,{method:m||(b?'POST':'GET'),headers:{'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{})},body:b?JSON.stringify(b):undefined});const d=await r.json().catch(()=>({}));return{ok:r.ok,s:r.status,d}}catch(e){return{net:1,d:{}}}}
+const NETMSG='Could not reach the server. Please try again in a minute.';
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const k=g.dataset.go;if(SC.includes(k)){show('home');setTimeout(()=>$('#'+k).scrollIntoView({behavior:'smooth'}),30)}else show(k)});
+
+/* ---------- sign up / log in ---------- */
+const tab=l=>{$('#lf').classList.toggle('hide',!l);$('#sf').classList.toggle('hide',l);$('#tl').classList.toggle('on',l);$('#ts').classList.toggle('on',!l)};
+$('#tl').onclick=()=>tab(1);$('#ts').onclick=()=>tab(0);
+$('#lf').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),b=e.target.querySelector('button');$('#le').textContent='';
+ if(!d.id.trim()||!d.password){$('#le').textContent='Enter your email or mobile number and password.';return}
+ b.disabled=true;b.textContent='Logging in… the server may take a minute to wake up';const r=await api('/api/account/login',d);b.disabled=false;b.textContent='Log in';
+ if(r.net){$('#le').textContent=NETMSG;return}if(!r.ok){$('#le').textContent=r.d.error||('Login failed ('+r.s+')');return}
+ tok=r.d.token;sessionStorage.setItem('tt_tok',tok);e.target.reset();openDash()};
+$('#sf').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));for(const k in d)d[k]=d[k].trim();$('#se').textContent='';$('#sok').innerHTML='';
+ const m=!d.hotel_name||!d.owner_name||!d.address||!d.city||!d.state?'Fill in all the details.':!/^[6-9]\d{9}$/.test(d.phone)?'Enter a valid 10-digit mobile number.':!/^\S+@\S+\.\S+$/.test(d.email)?'Enter a valid email address.':!/^\d{6}$/.test(d.pincode)?'PIN code must be 6 digits.':'';
+ if(m){$('#se').textContent=m;return}
+ const b=e.target.querySelector('button');b.disabled=true;const r=await api('/api/signup',d);b.disabled=false;
+ if(r.net){const body=Object.entries(d).map(([k,v])=>k+': '+v).join('\n');
+  $('#sok').innerHTML=`<div class="okb"><b>${NETMSG}</b><p class="mu">You can send your details by email instead.</p><a class="btn" style="display:inline-block;text-decoration:none" href="mailto:${ADMIN}?subject=${encodeURIComponent('New TableTap signup: '+d.hotel_name)}&body=${encodeURIComponent(body)}">Send by email</a></div>`;return}
+ if(!r.ok){$('#se').textContent=r.d.error||('Request failed ('+r.s+')');return}
+ e.target.reset();$('#sok').innerHTML='<div class="okb"><b>Request received ✓</b><p class="mu">We will review your details, set your password and start your 14-day free trial. Then you can log in.</p></div>'};
+
+/* ---------- customer: menu with photos, cart, order tracking ---------- */
+const cnt=()=>Object.values(C.cart).reduce((a,b)=>a+b,0),sub=()=>C.menu.reduce((a,m)=>a+m.price*(C.cart[m.id]||0),0);
+async function openCust(slug,table,sig){show('cust');C={slug,table,sig,cart:{},cat:'All'};$('#cb').classList.add('hide');$('#cu').innerHTML='<p class="mu" style="padding-top:30px">Loading menu…</p>';
+ const[a,m]=await Promise.all([api('/api/r/'+slug),api('/api/r/'+slug+'/menu')]);
+ if(!a.ok||!m.ok){$('#cu').innerHTML='<div class="card" style="margin-top:30px">'+(a.net?NETMSG:'This menu link is not valid or the restaurant is unavailable. Please scan the QR code on your table again.')+'</div>';return}
+ C.info=a.d;C.menu=m.d;if(!(await cTrack()))cInit()}
+function cInit(){clearInterval(T);const cats=['All',...new Set(C.menu.map(m=>m.category))];
+ $('#cu').innerHTML=`<div class="chead"><h2>${E(C.info.name)}</h2><span class="tag">Table ${E(C.table)}</span></div>${C.info.accepting?'':'<div class="warn">This restaurant is not taking orders right now.</div>'}<input id="cq" placeholder="Search dishes" style="margin-top:12px"><div class="chips" id="cc">${cats.map(c=>`<button data-cat="${E(c)}" class="${c==C.cat?'on':''}">${E(c)}</button>`).join('')}</div><div id="cl"></div>`;
+ $('#cq').oninput=cList;cList()}
+function cList(){const q=($('#cq').value||'').toLowerCase(),l=C.menu.filter(m=>(C.cat=='All'||m.category==C.cat)&&(!q||(m.name+m.description).toLowerCase().includes(q)));
+ $('#cl').innerHTML=l.map(m=>{const n=C.cart[m.id]||0;return`<div class="mi ${m.available?'':'off'}"><img src="${E(IMG(m.photo))}" alt="" loading="lazy"><div class="mb"><div><span class="vd ${m.veg?'v':'n'}"></span><b>${E(m.name)}</b><div class="mu sm">${E(m.description)}</div></div><div class="row"><b>${M(m.price)}</b>${!m.available?'<span class="mu sm">Sold out</span>':!C.info.accepting?'':n?`<span class="qty"><button data-sub="${m.id}" aria-label="Remove one">−</button><b>${n}</b><button data-add="${m.id}" aria-label="Add one">+</button></span>`:`<button class="btn s" data-add="${m.id}">Add</button>`}</div></div></div>`}).join('')||'<p class="mu">No dishes found.</p>';
+ const k=cnt(),b=$('#cb');b.classList.toggle('hide',!k);b.innerHTML=k?`<button class="btn" data-cart="1"><span>View cart · ${k} item${k>1?'s':''}</span><span>${M(sub())}</span></button>`:''}
+function cCheckout(){const s=sub(),tx=Math.round(s*C.info.tax_percent/100);
+ sheet(`<h3>Your order</h3>${C.menu.filter(m=>C.cart[m.id]).map(m=>`<div class="row sm"><span>${C.cart[m.id]} × ${E(m.name)}</span><b>${M(m.price*C.cart[m.id])}</b></div>`).join('')}<hr style="border:0;border-top:1px solid var(--ln)"><div class="row sm"><span>Subtotal</span><span>${M(s)}</span></div><div class="row sm"><span>Tax (${C.info.tax_percent}%)</span><span>${M(tx)}</span></div><div class="row"><b>Total</b><b>${M(s+tx)}</b></div>
+ <form id="of"><label>Your name</label><input name="name" autocomplete="given-name"><label>Mobile number</label><input name="phone" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit number"><label>Order type</label><select name="type"><option>Dine-in</option><option>Takeaway</option></select><label>Payment</label><select name="pay"><option value="reception">Pay at the counter</option>${C.info.demo_pay?'<option value="online">Pay online (demo, no money taken)</option>':''}</select><label>Note for the kitchen (optional)</label><textarea name="note" rows="2"></textarea><label style="display:flex;gap:8px;align-items:flex-start;font-weight:400"><input type="checkbox" name="consent" style="width:auto;margin-top:4px"><span class="sm">I agree to share my name and mobile number with ${E(C.info.name)} for this order.</span></label><p class="err" id="oe"></p><button class="btn" style="width:100%">Place order · ${M(s+tx)}</button></form>`);
+ $('#of').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),b=e.target.querySelector('button');if(!d.name.trim()){$('#oe').textContent='Please enter your name.';return}
+  if(!/^[6-9]\d{9}$/.test(String(d.phone||'').replace(/\D/g,'').slice(-10))){$('#oe').textContent='Enter a valid 10-digit mobile number.';return}
+  if(!d.consent){$('#oe').textContent='Please tick the box to continue.';return}
+  b.disabled=true;const r=await api('/api/r/'+C.slug+'/orders',{...d,consent:!!d.consent,table:C.table,sig:C.sig,items:Object.entries(C.cart).map(([id,qty])=>({id:+id,qty}))});b.disabled=false;
+  if(!r.ok){$('#oe').textContent=r.net?NETMSG:(r.d.error||'Could not place the order');return}
+  sessionStorage.setItem('tt_o',JSON.stringify({slug:C.slug,id:r.d.id,token:r.d.token}));C.cart={};closeSheet();cTrack()}}
+const STEPS=['New','Accepted','Preparing','Ready','Served'];
+async function cTrack(){const o=JSON.parse(sessionStorage.getItem('tt_o')||'null');if(!o||o.slug!=C.slug)return false;
+ const r=await api(`/api/r/${C.slug}/orders/${o.id}?token=${o.token}`);if(!r.ok){if(r.s==404)sessionStorage.removeItem('tt_o');return r.net?false:false}
+ const d=r.d,i=STEPS.indexOf(d.status),done=d.status=='Served'||d.status=='Rejected';$('#cb').classList.add('hide');
+ $('#cu').innerHTML=`<div class="chead"><h2>Order #${d.id}</h2><span class="tag">Table ${E(d.table_no)}</span></div>
+ <div class="card" style="margin-top:14px"><h3>${d.status=='Rejected'?'Sorry, the kitchen could not take this order':d.status=='New'?'Waiting for the kitchen to accept':d.status=='Accepted'?'Order accepted':d.status=='Preparing'?'Being prepared':d.status=='Ready'?'Ready! It is on its way to you':'Enjoy your meal 🎉'}</h3>
+ ${d.status=='Rejected'?'':`<div class="steps">${STEPS.map((s,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>`}
+ ${d.items.map(x=>`<div class="row sm"><span>${x.qty} × ${E(x.name)}</span><span>${M(x.price*x.qty)}</span></div>`).join('')}<div class="row" style="margin-top:8px"><b>Total ${M(d.total)}</b><span class="tag">${d.paid?'Paid':'Pay at the counter'}</span></div></div>
+ ${d.paid&&!o.rated?`<div class="card" style="margin-top:12px"><b>How was it?</b><div class="stars">${[1,2,3,4,5].map(n=>`<button data-star="${n}" aria-label="${n} stars">★</button>`).join('')}</div></div>`:''}${o.rated?'<p class="mu" style="text-align:center">Thanks for your rating!</p>':''}
+ <button class="btn o" style="width:100%;margin-top:14px" data-more="1">Order more</button>`;
+ clearInterval(T);if(!done)T=setInterval(cTrack,5000);return true}
+$('#cust').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.add){const id=+d.add;C.cart[id]=Math.min(20,(C.cart[id]||0)+1);cList()}
+ if(d.sub){const id=+d.sub;C.cart[id]=(C.cart[id]||1)-1;if(!C.cart[id])delete C.cart[id];cList()}
+ if(d.cat){C.cat=d.cat;cInit()}if(d.cart)cCheckout();
+ if(d.more){sessionStorage.removeItem('tt_o');cInit()}
+ if(d.star){const o=JSON.parse(sessionStorage.getItem('tt_o'));await api(`/api/r/${C.slug}/orders/${o.id}/rating`,{token:o.token,stars:+d.star});o.rated=1;sessionStorage.setItem('tt_o',JSON.stringify(o));cTrack()}};
+
+/* ---------- owner dashboard ---------- */
+const logout=()=>{tok='';sessionStorage.removeItem('tt_tok');show('home')};$('#lo').onclick=logout;
+const fail=r=>{if(r.net)return toast(NETMSG);if(r.s==401)return logout();toast(r.d.error||'Something went wrong')};
+async function openDash(){const r=await api('/api/owner/profile',0,tok);if(!r.ok){if(r.net){show('home');return toast(NETMSG)}logout();return}
+ P=r.d;show('dash');$('#dn').textContent=P.name;const dl=P.days_left;
+ $('#plan').innerHTML=dl<0?'<div class="warn">Your plan has expired. You can view your data, but orders and edits are paused. Contact us to renew.</div>':dl<=5?`<div class="warn">Your ${E(P.plan)} plan ends in ${dl} day${dl==1?'':'s'}. Contact us to renew.</div>`:'';
+ tabGo('orders')}
+function tabGo(t){clearInterval(T);lastId=0;[...$('#dt').children].forEach(b=>b.classList.toggle('on',b.dataset.t==t));({orders:rOrders,menu:rMenu,sales:rSales,customers:rCustomers,settings:rSettings})[t]();if(t=='orders')T=setInterval(rOrders,8000)}
+$('#dt').onclick=e=>{const b=e.target.closest('button');if(b)tabGo(b.dataset.t)};
+const NEXT={New:['Accepted','Rejected'],Accepted:['Preparing'],Preparing:['Ready'],Ready:['Served']};
+async function rOrders(){const r=await api('/api/owner/orders',0,tok);if(!r.ok)return fail(r);
+ if(lastId&&r.d[0]&&r.d[0].id>lastId)toast('🔔 New order!');lastId=r.d[0]?r.d[0].id:lastId;
+ $('#dv').innerHTML=r.d.map(o=>`<div class="card" style="margin-bottom:10px"><div class="row"><b>#${o.id} · Table ${E(o.table_no)} · ${E(o.order_type)}</b><span class="st s-${o.status}">${o.status}</span></div><div class="mu sm">${E(o.customer_name)}${o.customer_phone?` · <a href="tel:${E(o.customer_phone)}">${E(o.customer_phone)}</a>`:''} · ${new Date(o.created_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</div><div style="margin:8px 0">${(o.items||[]).map(i=>i.qty+' × '+E(i.name)).join(', ')}</div>${o.note?`<div class="mu sm">Note: ${E(o.note)}</div>`:''}<div class="row"><b>${M(o.total)} ${o.paid?'<span class="st">Paid</span>':'<span class="st s-New">Unpaid</span>'}</b><span class="gap">${(NEXT[o.status]||[]).map(s=>`<button class="btn s ${s=='Rejected'?'o r':''}" data-st="${o.id}|${s}">${s}</button>`).join('')}${o.paid?'':`<button class="btn o s" data-pay="${o.id}">Mark paid</button>`}</span></div></div>`).join('')||'<p class="mu">No orders yet. Print your table QR codes from Settings &amp; QR and place them on the tables.</p>'}
+async function rMenu(){const r=await api('/api/owner/menu',0,tok);if(!r.ok)return fail(r);MENU=r.d;
+ const SRC={yours:'Your photo',library:'Library photo',stock:'Ready-made photo',auto:'No photo yet'};
+ $('#dv').innerHTML=`<div class="row" style="margin-bottom:12px"><p class="mu sm" style="margin:0;max-width:420px">Every dish has a photo. Tap “Upload” to use your own, or “Library” to pick a ready-made one.</p><button class="btn s" data-new="1">+ Add dish</button></div>`+MENU.map(m=>`<div class="card" style="margin-bottom:10px;padding:12px"><div class="row" style="flex-wrap:nowrap"><img class="thumb" src="${E(IMG(m.photo))}" alt="" loading="lazy"><div style="flex:1;min-width:0"><b>${E(m.name)}</b> <span class="vd ${m.veg?'v':'n'}"></span><div class="mu sm">${E(m.category)} · ${M(m.price)} · ${SRC[m.source]}</div></div></div>
+ <div class="gap" style="margin-top:10px"><button class="btn s" data-up="${m.id}">Upload photo</button><button class="btn o s" data-lib="${m.id}">Library</button>${m.source=='auto'||m.source=='stock'?'':`<button class="btn o s" data-rst="${m.id}">Use default</button>`}<button class="btn o s" data-ed="${m.id}">Edit</button><button class="btn o s" data-av="${m.id}">${m.available?'Mark sold out':'Back in stock'}</button><button class="btn o s r" data-del="${m.id}">Delete</button></div></div>`).join('')}
+const shrink=f=>new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};i.onerror=()=>no();i.src=u});
+$('#fi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let data;
+ try{data=await shrink(f)}catch{return toast('Could not read that image. Try a JPG or PNG.')}
+ toast('Uploading photo…');const r=await api('/api/owner/menu/'+upId+'/photo',{image:data},tok);if(!r.ok)return fail(r);toast('Photo updated');rMenu()};
+function itemForm(it){it=it||{};const cats=[...new Set(MENU.map(m=>m.category))];
+ sheet(`<h3>${it.id?'Edit dish':'Add dish'}</h3><form id="if"><label>Name</label><input name="name" value="${E(it.name)}"><div class="two"><div><label>Price (₹)</label><input name="price" inputmode="decimal" value="${it.price??''}"></div><div><label>Emoji</label><input name="emoji" value="${E(it.emoji||'🍽️')}"></div></div><label>Category</label><input name="category" list="cats" value="${E(it.category||'')}"><datalist id="cats">${cats.map(c=>`<option value="${E(c)}">`).join('')}</datalist><label>Description (optional)</label><input name="description" value="${E(it.description)}"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="veg" style="width:auto" ${it.veg!==false?'checked':''}> Vegetarian</label><p class="err" id="ie"></p><button class="btn" style="width:100%">Save dish</button></form>`);
+ $('#if').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.veg=!!d.veg;
+  const r=it.id?await api('/api/owner/menu/'+it.id,d,tok,'PUT'):await api('/api/owner/menu',d,tok);
+  if(!r.ok){$('#ie').textContent=r.net?NETMSG:(r.d.error||'Could not save');return}closeSheet();toast('Saved');rMenu()}}
+async function libGrid(id,q){const r=await api('/api/owner/stock?q='+encodeURIComponent(q),0,tok);if(!r.ok)return fail(r);
+ $('#lgrid').innerHTML=r.d.length?`<div class="lg">${r.d.map(x=>`<button data-pick="${id}|${E(x.file)}"><img src="${E(IMG(x.url))}" alt="" loading="lazy"><span>${E(x.name)}</span></button>`).join('')}</div>`:'<p class="mu">No ready-made photos found. Use “Upload photo” to add your own.</p>'}
+function openLib(id){sheet(`<h3>Ready-made photos</h3><input id="lq" placeholder="Search, e.g. pizza or coffee"><div id="lgrid"></div>`);libGrid(id,'');let h;$('#lq').oninput=e=>{clearTimeout(h);h=setTimeout(()=>libGrid(id,e.target.value),250)};
+ $('#lgrid').onclick=async e=>{const b=e.target.closest('[data-pick]');if(!b)return;const[i,f]=b.dataset.pick.split('|');const r=await api('/api/owner/menu/'+i+'/stock',{file:f},tok);if(!r.ok)return fail(r);closeSheet();toast('Photo updated');rMenu()}}
+const custRows=l=>l.map(c=>`<div class="row" style="padding:10px 0;border-bottom:1px solid var(--ln)"><span><b>${E(c.name)}</b><br><a href="tel:${E(c.phone)}">${E(c.phone)}</a></span><span class="mu sm" style="text-align:right">${c.orders} order${c.orders>1?'s':''} · ${M(c.spent)}<br>Last: ${new Date(c.last_visit).toLocaleDateString()}</span></div>`).join('')||'<p class="mu">No customers yet.</p>';
+async function rCustomers(){const r=await api('/api/owner/customers',0,tok);if(!r.ok)return fail(r);$('#dv').innerHTML=`<h3>${r.d.length} customer${r.d.length==1?'':'s'}</h3>`+custRows(r.d)}
+async function rSales(){const r=await api('/api/owner/sales',0,tok);if(!r.ok)return fail(r);const d=r.d;
+ $('#dv').innerHTML=`<div class="grid"><div class="card"><div class="num">${d.total_orders}</div><p class="mu">Orders served</p></div><div class="card"><div class="num">${M(d.total_revenue)}</div><p class="mu">Revenue</p></div><div class="card"><div class="num">${d.rating.n?d.rating.avg+' ★':'–'}</div><p class="mu">${d.rating.n} guest rating${d.rating.n==1?'':'s'}</p></div></div><h3 style="margin-top:24px">Dishes by sales</h3>${d.items.filter(i=>i.sold).map(i=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--ln)"><span>${E(i.name)}</span><span class="mu">${i.sold} sold · ${M(i.revenue)}</span></div>`).join('')||'<p class="mu">Sales appear here once orders are marked Served.</p>'}`}
+async function rSettings(){const[p,q]=await Promise.all([api('/api/owner/profile',0,tok),api('/api/owner/qr',0,tok)]);if(!p.ok)return fail(p);P=p.d;
+ $('#dv').innerHTML=`<div class="card"><h3>Restaurant details</h3><form id="pf"><label>Name shown to guests</label><input name="name" value="${E(P.name)}"><div class="two"><div><label>Opening hours</label><input name="hours" value="${E(P.hours)}"></div><div><label>Tax (%)</label><input name="tax_percent" inputmode="decimal" value="${P.tax_percent}"></div></div><label>Number of tables</label><input name="tables" inputmode="numeric" value="${P.tables}"><p class="err" id="pe"></p><button class="btn">Save</button></form><p class="mu sm">Plan: ${E(P.plan)} · valid until ${E(P.plan_renew)}</p></div>
+ <div class="row" style="margin:24px 0 12px"><h3 style="margin:0">Table QR codes</h3><button class="btn s noprint" onclick="print()">Print</button></div><div class="qrg">${q.ok?q.d.map(t=>`<div class="card"><b>Table ${E(t.table)}</b><img alt="QR for table ${E(t.table)}" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=${encodeURIComponent(t.url)}"></div>`).join(''):''}</div>`;
+ $('#pf').onsubmit=async e=>{e.preventDefault();const r=await api('/api/owner/profile',Object.fromEntries(new FormData(e.target)),tok,'PATCH');if(!r.ok){$('#pe').textContent=r.d.error||NETMSG;return}$('#dn').textContent=r.d.name;toast('Saved');rSettings()}}
+$('#dv').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,it=id=>MENU.find(m=>m.id==id);
+ if(d.st){const[i,s]=d.st.split('|');const r=await api('/api/owner/orders/'+i+'/status',{status:s},tok,'PATCH');r.ok?rOrders():fail(r)}
+ if(d.pay){const r=await api('/api/owner/orders/'+d.pay+'/payment-received',{},tok);r.ok?rOrders():fail(r)}
+ if(d.new)itemForm();if(d.ed)itemForm(it(d.ed));if(d.lib)openLib(d.lib);if(d.up){upId=d.up;$('#fi').click()}
+ if(d.rst){const r=await api('/api/owner/menu/'+d.rst+'/photo',0,tok,'DELETE');r.ok?(toast('Default photo restored'),rMenu()):fail(r)}
+ if(d.av){const m=it(d.av),r=await api('/api/owner/menu/'+d.av+'/availability',{available:!m.available},tok,'PATCH');r.ok?rMenu():fail(r)}
+ if(d.del&&confirm('Delete this dish from your menu?')){const r=await api('/api/owner/menu/'+d.del,0,tok,'DELETE');r.ok?rMenu():fail(r)}};
+
+/* ---------- admin ---------- */
+async function loadAcc(){const r=await api('/api/admin/accounts',0,adminTok);if(!r.ok){$('#al').textContent=r.d.error||NETMSG;return}
+ $('#al').innerHTML=r.d.map(a=>`<div class="card" style="margin-bottom:10px"><div class="row"><b>${E(a.hotel_name)}</b><span class="tag">${E(a.status)} · ${E(a.plan)} until ${E(a.plan_renew)}</span></div><div class="mu sm">${E(a.owner_name)} · ${E(a.phone)} · ${E(a.email)}<br>${E(a.address)}, ${E(a.city)}, ${E(a.state)} ${E(a.pincode)}</div>
+ <div class="sm" style="margin-top:8px"><b>${a.orders_total}</b> orders (${a.orders_today} today) · <b>${a.customers}</b> customers · revenue <b>${M(a.revenue)}</b> · last order ${a.last_order?new Date(a.last_order).toLocaleString():'never'}</div>
+ <div class="row" style="margin-top:10px"><input id="pw${a.id}" placeholder="New password (min 8 characters)" style="flex:1;min-width:150px"><button class="btn o s" data-g="${a.id}">Generate</button><button class="btn s" data-s="${a.id}">${a.status=='pending'?'Set &amp; activate':'Reset password'}</button></div>
+ <div class="gap" style="margin-top:8px"><button class="btn o s" data-c="${a.id}">Customers</button><button class="btn o s" data-p="${a.id}|Starter">Starter +30 days</button><button class="btn o s" data-p="${a.id}|Pro">Pro +30 days</button>${a.status=='active'?`<button class="btn o s r" data-x="${a.id}">Disable</button>`:''}</div><div class="err" id="m${a.id}"></div></div>`).join('')||'<p class="mu">No hotels yet.</p>'}
+$('#af').onsubmit=async e=>{e.preventDefault();$('#ae').textContent='';const r=await api('/api/admin/login',{password:e.target.password.value});
+ if(r.net){$('#ae').textContent=NETMSG;return}if(!r.ok){$('#ae').textContent=r.d.error||('Admin login failed ('+r.s+')');return}adminTok=r.d.token;e.target.classList.add('hide');loadAcc()};
+$('#al').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const{g,s,x,p,c}=b.dataset;
+ if(c){const r=await api('/api/admin/accounts/'+c+'/customers',0,adminTok);if(r.ok)sheet('<h3>Customers</h3>'+custRows(r.d))}
+ if(g)$('#pw'+g).value=Array.from(crypto.getRandomValues(new Uint8Array(10)),n=>'abcdefghjkmnpqrstuvwxyz23456789'[n%31]).join('');
+ if(s){const pw=$('#pw'+s).value,r=await api('/api/admin/accounts/'+s+'/password',{password:pw},adminTok);if(!r.ok){$('#m'+s).textContent=r.d.error||'Failed';return}await loadAcc();alert('Password set. Share it with the owner: '+pw)}
+ if(p){const[i,plan]=p.split('|'),r=await api('/api/admin/accounts/'+i+'/plan',{plan,days:30},adminTok);r.ok?loadAcc():$('#m'+i).textContent=r.d.error||'Failed'}
+ if(x&&confirm('Disable this account?')){await api('/api/admin/accounts/'+x+'/disable',{},adminTok);loadAcc()}};
+
+/* ---------- routing ---------- */
+function route(){const h=location.hash,c=/^#\/r\/([\w-]+)\/t\/([\w-]+)\/(\w+)$/.exec(h);
+ if(c)return openCust(c[1],c[2],c[3]);if(h=='#admin')return show('adm');if(tok)return openDash();show('home')}
+addEventListener('hashchange',route);route();
+</script></body></html>
